@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nehru Cinema — Premium 2026 Movie Experience &amp; Live Seat Booking</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Top Navigation Bar -->
+<header class="topbar">
+  <a class="brand" href="#top">
+    <img src="/assets/logo.jpg" alt="Nehru Cinema logo">
+    <div>
+      <span class="brand-title">Nehru Cinema</span>
+      <small class="brand-sub">PREMIUM 2026 EXPERIENCE</small>
+    </div>
+  </a>
+  <nav class="nav-links">
+    <a href="#movies">2026 Movies</a>
+    <a href="#shows">Showtimes</a>
+    <a href="#experience">Auditorium</a>
+    <a href="#my-bookings" id="navMyBookings">My Bookings</a>
+    <a href="#admin" id="navAdmin" class="admin-nav-link hidden">⚡ Admin Portal</a>
+  </nav>
+  <div class="auth-bar" id="authNav">
+    <button class="btn btn-auth" id="openAuthModalBtn">Sign In</button>
+  </div>
+</header>
+
+<!-- Main Page Content -->
+<main id="top">
+
+<!-- Hero Showcase -->
+<section class="hero">
+  <div class="hero-copy">
+    <div class="hero-brand">
+      <img src="/assets/logo.jpg" alt="Nehru Cinema seal">
+      <div>
+        <strong>NEHRU CINEMA</strong>
+        <span>Bringing the world inside</span>
+      </div>
+    </div>
+    <span class="eyebrow">2026 GRAND PREMIERE SEASON · KERALA</span>
+    <h1>Lights down.<br><em>Cinema reborn.</em></h1>
+    <p>Experience upcoming 2026 blockbusters in cutting-edge IMAX 3D, Dolby Atmos, and luxurious recliner auditorium seating. Live real-time seat lock &amp; instant digital tickets.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="#movies">Explore 2026 Movies →</a>
+      <a class="btn secondary" href="#shows">View Showtimes</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="/assets/cinema-lobby.jpg" alt="Nehru Cinema Grand Lobby">
+    <div class="hero-glass-pill">
+      <span>🎟️ Instant RuPay &amp; UPI Checkout</span>
+      <span>🍿 In-Seat Snacks Service</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2026 Upcoming Movie Catalogue -->
+<section id="movies" class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">NOW FEATURING &amp; ADVANCE TICKETS</span>
+      <h2>2026 Upcoming Blockbusters</h2>
+      <p>Book seats early for the most anticipated cinematic releases of 2026.</p>
+    </div>
+  </div>
+  <div id="movieGrid" class="movie-grid">
+    <!-- Rendered dynamically from API -->
+  </div>
+</section>
+
+<!-- Showtimes & Date Picker -->
+<section id="shows" class="section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">SELECT DATE &amp; SCREEN</span>
+      <h2>Choose your date &amp; show</h2>
+      <p class="date-help">Select any date from the calendar to explore all available screens and shows.</p>
+    </div>
+    <div id="datePicker" class="date-picker"></div>
+  </div>
+  <div id="showList" class="show-grid"></div>
+</section>
+
+<!-- The Nehru Experience Section (PVR Luxe & IMAX Inspired) -->
+<section id="experience" class="experience-section section">
+  
+  <!-- Experience Header & Hero CTA -->
+  <div class="exp-hero-wrap">
+    <div class="exp-hero-content">
+      <span class="eyebrow">THE NEHRU EXPERIENCE</span>
+      <h2 class="exp-main-title">Experience premium cinema like never before.</h2>
+      <p class="exp-main-desc">Immerse yourself in world-class cinematic excellence designed for film lovers across Kerala.</p>
+      
+      <div class="exp-highlights-list">
+        <span>🛋 Comfortable recliner seating</span>
+        <span>🎵 Dolby Atmos surround sound</span>
+        <span>🎥 4K Laser Projection</span>
+        <span>🍿 Fresh snacks</span>
+        <span>❄️ Air-conditioned halls</span>
+      </div>
+
+      <div class="exp-actions">
+        <a href="#shows" class="btn primary btn-exp-book">Book Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Statistics Counters Bar -->
+  <div class="exp-stats-bar">
+    <div class="exp-stat-item">
+      <strong class="exp-stat-num">120</strong>
+      <span class="exp-stat-label">Luxury Seats</span>
+    </div>
+    <div class="exp-stat-item">
+      <strong class="exp-stat-num">4K</strong>
+      <span class="exp-stat-label">Laser Projection</span>
+    </div>
+    <div class="exp-stat-item">
+      <strong class="exp-stat-num">Dolby</strong>
+      <span class="exp-stat-label">Atmos Sound</span>
+    </div>
+    <div class="exp-stat-item">
+      <strong class="exp-stat-num">100%</strong>
+      <span class="exp-stat-label">Air Conditioned</span>
+    </div>
+  </div>
+
+  <!-- Four Premium Feature Cards -->
+  <div class="exp-features-grid">
+    <div class="exp-feature-card">
+      <div class="feature-icon-badge">🛋</div>
+      <h3>Premium Recliner Seating</h3>
+      <p>Comfortable leather recliners with extra leg room.</p>
+    </div>
+
+    <div class="exp-feature-card">
+      <div class="feature-icon-badge">🎵</div>
+      <h3>Dolby Atmos</h3>
+      <p>Immersive surround sound experience.</p>
+    </div>
+
+    <div class="exp-feature-card">
+      <div class="feature-icon-badge">🍿</div>
+      <h3>Fresh Snacks</h3>
+      <p>Fresh popcorn, nachos, soft drinks and combos.</p>
+    </div>
+
+    <div class="exp-feature-card">
+      <div class="feature-icon-badge">🎥</div>
+      <h3>4K Laser Projection</h3>
+      <p>Crystal clear picture with vibrant colours.</p>
+    </div>
+  </div>
+
+  <!-- Premium Masonry Image Gallery -->
+  <div class="exp-gallery-head">
+    <div>
+      <span class="eyebrow">WORLD-CLASS AMBIANCE</span>
+      <h3>Inside Nehru Cinema</h3>
+    </div>
+  </div>
+
+  <div class="exp-mosaic-gallery">
+    <!-- Large Hero Image -->
+    <figure class="mosaic-item mosaic-hero">
+      <img src="/assets/auditorium-front.jpg" alt="Nehru Cinema auditorium front seating" loading="lazy">
+      <div class="mosaic-overlay"></div>
+      <figcaption>
+        <span class="mosaic-tag">MAIN AUDITORIUM</span>
+        <strong>Premium Hall</strong>
+        <p>120 plush red cinema recliners designed for unobstructed panoramic views</p>
+      </figcaption>
+    </figure>
+
+    <!-- Side Image -->
+    <figure class="mosaic-item mosaic-side">
+      <img src="/assets/cinema-lobby.jpg" alt="Nehru Cinema luxury entrance lobby" loading="lazy">
+      <div class="mosaic-overlay"></div>
+      <figcaption>
+        <span class="mosaic-tag">WELCOME</span>
+        <strong>Grand Lobby</strong>
+        <p>Sophisticated atmosphere before your movie begins</p>
+      </figcaption>
+    </figure>
+
+    <!-- Small Mosaic 1: Snacks -->
+    <figure class="mosaic-item">
+      <img src="/assets/love-cinema.jpg" alt="Nehru Cinema Love Cinema Wall" loading="lazy">
+      <div class="mosaic-overlay"></div>
+      <figcaption>
+        <strong>Love Cinema Wall</strong>
+        <p>Signature aesthetic photo spot</p>
+      </figcaption>
+    </figure>
+
+    <!-- Small Mosaic 2: Seating -->
+    <figure class="mosaic-item">
+      <img src="/assets/auditorium-side.jpg" alt="Nehru Cinema side acoustic wall" loading="lazy">
+      <div class="mosaic-overlay"></div>
+      <figcaption>
+        <strong>Acoustic Seating</strong>
+        <p>Precision calibrated sound</p>
+      </figcaption>
+    </figure>
+
+    <!-- Small Mosaic 3: Screen -->
+    <figure class="mosaic-item">
+      <img src="/assets/auditorium-screen.jpg" alt="Nehru Cinema big screen" loading="lazy">
+      <div class="mosaic-overlay"></div>
+      <figcaption>
+        <strong>Big Screen</strong>
+        <p>Lights down. Movie on.</p>
+      </figcaption>
+    </figure>
+
+    <!-- Small Mosaic 4: Lounge -->
+    <figure class="mosaic-item">
+      <img src="/assets/event-audience.jpg" alt="Nehru Cinema audience experience" loading="lazy">
+      <div class="mosaic-overlay"></div>
+      <figcaption>
+        <strong>Movie Moments</strong>
+        <p>Enjoy with fellow movie fans</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Gourmet Snacks Showcase Cards -->
+  <div class="exp-snacks-section">
+    <div class="exp-snacks-head">
+      <div>
+        <span class="eyebrow">FOOD &amp; BEVERAGES</span>
+        <h3>Fresh Snacks &amp; Refreshments</h3>
+        <p>Enjoy freshly prepared refreshments at our cinema counters or delivered directly to your seat.</p>
+      </div>
+    </div>
+
+    <div class="exp-snack-cards-grid">
+      <div class="exp-snack-card">
+        <div class="exp-snack-icon">🍿</div>
+        <div class="exp-snack-info">
+          <h4>Popcorn</h4>
+          <p>Classic butter popcorn</p>
+        </div>
+      </div>
+
+      <div class="exp-snack-card">
+        <div class="exp-snack-icon">🥤</div>
+        <div class="exp-snack-info">
+          <h4>Pepsi</h4>
+          <p>Ice cold beverage</p>
+        </div>
+      </div>
+
+      <div class="exp-snack-card">
+        <div class="exp-snack-icon">🌮</div>
+        <div class="exp-snack-info">
+          <h4>Nachos</h4>
+          <p>Cheesy nachos</p>
+        </div>
+      </div>
+
+      <div class="exp-snack-card">
+        <div class="exp-snack-icon">🥟</div>
+        <div class="exp-snack-info">
+          <h4>Momos</h4>
+          <p>Fresh steamed momos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cinema Etiquette Policy Banner -->
+  <div class="cinema-policy">
+    <div class="policy-logo"><img src="/assets/logo.jpg" alt="Nehru Cinema logo"></div>
+    <div class="policy-copy">
+      <span class="eyebrow">CINEMA ETIQUETTE</span>
+      <h3>Snacks &amp; beverages are available inside.</h3>
+      <p><strong>Snacks and beverages purchased at Nehru Cinema are allowed inside the auditorium.</strong> Outside food and beverages are not permitted. Please keep your digital ticket handy and arrive 10 minutes prior to showtime.</p>
+    </div>
+    <div class="policy-chip">SNACKS<br><strong>AVAILABLE<br>INSIDE</strong></div>
+  </div>
+
+</section>
+
+<!-- My Bookings Section (Private User Account Isolated) -->
+<section id="my-bookings" class="my-bookings section">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">MY ACCOUNT</span>
+      <h2>Your Confirmed Tickets</h2>
+      <p id="bookingAccountHelp">View and manage your personal movie bookings.</p>
+    </div>
+    <button class="btn secondary" id="refreshBookingsBtn">↻ Refresh Tickets</button>
+  </div>
+  <div id="bookingResults" class="booking-results">
+    <div class="empty-bookings">Loading your confirmed tickets…</div>
+  </div>
+</section>
+
+<!-- Admin Management & Revenue Analytics Portal -->
+<section id="admin" class="admin-section section hidden">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">ADMINISTRATOR CONTROL CENTER</span>
+      <h2>Cinema Operations &amp; Revenue Analytics</h2>
+      <p>Live financial overview, movie earnings breakdown, user list, and master tickets ledger.</p>
+    </div>
+    <div class="admin-badge-pill">⚡ Super Administrator</div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="admin-kpi-grid">
+    <div class="kpi-card">
+      <span class="kpi-label">TOTAL GROSS REVENUE</span>
+      <strong class="kpi-value" id="adminTotalRevenue">₹0</strong>
+      <span class="kpi-sub" id="adminRevenueSub">Ticket &amp; Snack Sales</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">TICKETS SOLD</span>
+      <strong class="kpi-value" id="adminTotalTickets">0</strong>
+      <span class="kpi-sub">Across All 2026 Shows</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">CONFIRMED BOOKINGS</span>
+      <strong class="kpi-value" id="adminTotalBookings">0</strong>
+      <span class="kpi-sub">Total Transactions</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">REGISTERED USERS</span>
+      <strong class="kpi-value" id="adminTotalUsers">0</strong>
+      <span class="kpi-sub">Customer Accounts</span>
+    </div>
+  </div>
+
+  <!-- Movie-by-Movie Revenue Analysis ("How much he can make in a movie") -->
+  <div class="admin-panel">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">FINANCIAL PERFORMANCE</span>
+        <h3>Movie Revenue Breakdown</h3>
+        <p>Detailed sales breakdown and revenue generated per movie title.</p>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="admin-table" id="movieRevenueTable">
+        <thead>
+          <tr>
+            <th>Movie Title</th>
+            <th>Format &amp; Screen</th>
+            <th>Shows</th>
+            <th>Tickets Sold</th>
+            <th>Occupancy</th>
+            <th>Ticket Revenue</th>
+            <th>Snacks Revenue</th>
+            <th>Total Revenue</th>
+          </tr>
+        </thead>
+        <tbody id="movieRevenueTableBody">
+          <tr><td colspan="8">Loading movie performance metrics…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Registered Users Ledger -->
+  <div class="admin-panel">
+    <div class="panel-head">
+      <div>
+        <span class="eyebrow">CUSTOMER DIRECTORY</span>
+        <h3>Registered Accounts</h3>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Role</th>
+            <th>Bookings</th>
+            <th>Total Spent</th>
+            <th>Joined</th>
+          </tr>
+        </thead>
+        <tbody id="adminUsersTableBody">
+          <tr><td colspan="7">Loading users…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Master Bookings Ledger -->
+  <div class="admin-panel">
+    <div class="panel-head" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <span class="eyebrow">MASTER BOOKINGS &amp; DISPATCH LEDGER</span>
+        <h3>All Customer Reservations</h3>
+      </div>
+      <button class="btn secondary" id="exportCsvBtn" style="padding:8px 16px; font-size:12px;">
+        📥 Export Bookings CSV
+      </button>
+    </div>
+    <div class="table-responsive">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Movie &amp; Show</th>
+            <th>Seats</th>
+            <th>Amount</th>
+            <th>Payment Ref</th>
+            <th>Email Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="adminBookingsTableBody">
+          <tr><td colspan="8">Loading master bookings ledger…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Seat Booking View -->
+<section id="booking" class="booking-shell section hidden">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">SEAT RESERVATION</span>
+      <h2 id="bookingTitle">Select seats</h2>
+    </div>
+    <button class="text-btn" id="backToShows">← Change show</button>
+  </div>
+  <div class="booking-layout">
+    <div>
+      <div class="seat-card">
+        <div class="screen"><span>SCREEN</span></div>
+        <div id="seatMap" class="seat-map"></div>
+        <div class="legend">
+          <span><i class="available"></i>Available</span>
+          <span><i class="selected"></i>Selected</span>
+          <span><i class="held"></i>Held</span>
+          <span><i class="booked"></i>Booked</span>
+        </div>
+      </div>
+    </div>
+    <aside class="summary-card">
+      <div class="summary-show">
+        <span id="summaryDate"></span>
+        <strong id="summaryShow"></strong>
+        <span id="summaryMeta"></span>
+      </div>
+      <div class="summary-seats">
+        <span>Selected seats</span>
+        <strong id="selectedSeats">None</strong>
+      </div>
+      <div class="summary-seats">
+        <span>Snacks</span>
+        <strong id="selectedSnacks">None</strong>
+      </div>
+      <div class="summary-total">
+        <span>Total</span>
+        <strong id="totalAmount">₹0</strong>
+      </div>
+      <button class="btn primary full" id="continueBtn" disabled>Continue to payment →</button>
+      <p class="small">Seats are automatically locked for 5 minutes during payment so you can complete your details securely.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- BookMyShow-Style Clean Checkout & Payment View -->
+<section id="payment" class="payment-shell section hidden">
+  <div class="section-head checkout-head">
+    <div>
+      <span class="eyebrow">STEP 2 OF 2 · CHECKOUT</span>
+      <h2>Review &amp; Complete Payment</h2>
+    </div>
+    <div class="checkout-timer-pill">
+      <span>Time Remaining:</span>
+      <strong id="timer" class="timer">05:00</strong>
+    </div>
+  </div>
+
+  <div class="bms-checkout-grid">
+    <!-- Left Column: Snacks Steppers, Contact Info & RuPay Gateway -->
+    <div class="bms-main-col">
+      
+      <!-- 1. Snacks & Refreshments (Product Cards with Steppers, No Checkboxes) -->
+      <div class="bms-card">
+        <div class="bms-card-head">
+          <div>
+            <span class="eyebrow">GRAB A BITE</span>
+            <h3>Add Snacks &amp; Beverages</h3>
+            <p class="bms-card-sub">Freshly prepared at Nehru Cinema food counter · Delivered to your seat</p>
+          </div>
+        </div>
+
+        <div class="snack-products-grid" id="snackProductsContainer">
+          <!-- Popcorn -->
+          <div class="snack-product-card" data-snack-id="popcorn">
+            <div class="snack-img-wrap">
+              <img src="https://images.unsplash.com/photo-1578849278619-e73505e9610f?auto=format&fit=crop&w=300&q=80" alt="Buttered Popcorn">
+            </div>
+            <div class="snack-details">
+              <h4>Buttered Popcorn</h4>
+              <p>Fresh salted &amp; golden buttered tub</p>
+              <strong class="snack-price-tag">₹150</strong>
+            </div>
+            <div class="snack-stepper">
+              <button type="button" class="btn-qty btn-qty-minus" onclick="updateSnackQty('popcorn', -1)">−</button>
+              <span class="qty-display" id="qty_popcorn">0</span>
+              <button type="button" class="btn-qty btn-qty-plus" onclick="updateSnackQty('popcorn', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Pepsi -->
+          <div class="snack-product-card" data-snack-id="pepsi">
+            <div class="snack-img-wrap">
+              <img src="https://images.unsplash.com/photo-1629203851122-3726ecdf080e?auto=format&fit=crop&w=300&q=80" alt="Pepsi Chill">
+            </div>
+            <div class="snack-details">
+              <h4>Pepsi Chill</h4>
+              <p>Chilled refreshing beverage 500ml</p>
+              <strong class="snack-price-tag">₹90</strong>
+            </div>
+            <div class="snack-stepper">
+              <button type="button" class="btn-qty btn-qty-minus" onclick="updateSnackQty('pepsi', -1)">−</button>
+              <span class="qty-display" id="qty_pepsi">0</span>
+              <button type="button" class="btn-qty btn-qty-plus" onclick="updateSnackQty('pepsi', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Coca-Cola -->
+          <div class="snack-product-card" data-snack-id="coke">
+            <div class="snack-img-wrap">
+              <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=300&q=80" alt="Coca-Cola">
+            </div>
+            <div class="snack-details">
+              <h4>Coca-Cola</h4>
+              <p>Cold signature fizz 500ml</p>
+              <strong class="snack-price-tag">₹90</strong>
+            </div>
+            <div class="snack-stepper">
+              <button type="button" class="btn-qty btn-qty-minus" onclick="updateSnackQty('coke', -1)">−</button>
+              <span class="qty-display" id="qty_coke">0</span>
+              <button type="button" class="btn-qty btn-qty-plus" onclick="updateSnackQty('coke', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Momos -->
+          <div class="snack-product-card" data-snack-id="momos">
+            <div class="snack-img-wrap">
+              <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=300&q=80" alt="Steamed Momos">
+            </div>
+            <div class="snack-details">
+              <h4>Steamed Momos</h4>
+              <p>Hot savoury dumplings with spicy dip (6 pcs)</p>
+              <strong class="snack-price-tag">₹140</strong>
+            </div>
+            <div class="snack-stepper">
+              <button type="button" class="btn-qty btn-qty-minus" onclick="updateSnackQty('momos', -1)">−</button>
+              <span class="qty-display" id="qty_momos">0</span>
+              <button type="button" class="btn-qty btn-qty-plus" onclick="updateSnackQty('momos', 1)">+</button>
+            </div>
+          </div>
+
+          <!-- Nachos -->
+          <div class="snack-product-card" data-snack-id="nachos">
+            <div class="snack-img-wrap">
+              <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=300&q=80" alt="Cheese Nachos">
+            </div>
+            <div class="snack-details">
+              <h4>Cheese Nachos</h4>
+              <p>Crispy corn tortilla chips with warm cheese dip</p>
+              <strong class="snack-price-tag">₹130</strong>
+            </div>
+            <div class="snack-stepper">
+              <button type="button" class="btn-qty btn-qty-minus" onclick="updateSnackQty('nachos', -1)">−</button>
+              <span class="qty-display" id="qty_nachos">0</span>
+              <button type="button" class="btn-qty btn-qty-plus" onclick="updateSnackQty('nachos', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Contact Information Form -->
+      <form id="paymentForm" class="bms-card">
+        <div class="bms-card-head">
+          <div>
+            <span class="eyebrow">CONTACT DETAILS</span>
+            <h3>Where should we send your ticket?</h3>
+            <p class="bms-card-sub">Your cinema pass with scannable QR code will be delivered here.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>Full Name
+            <input name="name" id="custNameInput" required autocomplete="name" placeholder="e.g. Arjun Menon">
+          </label>
+          <label>Email Address (For E-Ticket)
+            <input type="email" name="email" id="custEmailInput" required autocomplete="email" placeholder="arjun@example.com">
+          </label>
+          <label class="span-2">Mobile Number (Optional)
+            <div class="phone-input-wrap">
+              <span class="phone-prefix">+91</span>
+              <input type="tel" name="phone" id="custPhoneInput" autocomplete="tel" placeholder="98765 43210" maxlength="10">
+            </div>
+          </label>
+        </div>
+
+        <!-- 3. RuPay & UPI Payment Methods -->
+        <div class="bms-card-head" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line);">
+          <div class="payment-head-wrap">
+            <div>
+              <span class="eyebrow">PAYMENT GATEWAY</span>
+              <h3>Choose Payment Method</h3>
+            </div>
+            <span class="rupay-badge-tag"><span class="rupay-text-orange">Ru</span><span class="rupay-text-blue">Pay</span></span>
+          </div>
+        </div>
+
+        <!-- Payment Method Selector -->
+        <div class="payment-method-selector">
+          <label class="method-chip active" id="methodUpiChip">
+            <input type="radio" name="method" value="upi" checked>
+            <div class="method-chip-content">
+              <strong>📱 RuPay UPI &amp; QR</strong>
+              <small>BHIM · GPay · PhonePe · Paytm · RuPay QR</small>
+            </div>
+          </label>
+          <label class="method-chip" id="methodCardChip">
+            <input type="radio" name="method" value="card">
+            <div class="method-chip-content">
+              <strong>💳 Debit / Credit Card</strong>
+              <small>RuPay · Visa · Mastercard · Domestic</small>
+            </div>
+          </label>
+        </div>
+
+        <!-- RuPay UPI / QR Section -->
+        <div id="upiFields" class="rupay-payment-container">
+          <div class="rupay-flow-toggle">
+            <button type="button" class="rupay-tab active" id="tabUpiVpa">UPI ID &amp; Apps</button>
+            <button type="button" class="rupay-tab" id="tabUpiQr">Scan RuPay QR</button>
+          </div>
+
+          <!-- Tab 1: UPI Apps & ID Input -->
+          <div id="upiAppView">
+            <span class="section-label">Select UPI App:</span>
+            <div class="rupay-upi-apps">
+              <label class="upi-app">
+                <input type="radio" name="upiApp" value="RuPay / BHIM" checked>
+                <div class="app-icon-badge rupay-bg">RuPay</div>
+                <span>BHIM / RuPay</span>
+              </label>
+              <label class="upi-app">
+                <input type="radio" name="upiApp" value="Google Pay">
+                <div class="app-icon-badge gpay-bg">GPay</div>
+                <span>Google Pay</span>
+              </label>
+              <label class="upi-app">
+                <input type="radio" name="upiApp" value="PhonePe">
+                <div class="app-icon-badge phonepe-bg">पे</div>
+                <span>PhonePe</span>
+              </label>
+              <label class="upi-app">
+                <input type="radio" name="upiApp" value="Paytm">
+                <div class="app-icon-badge paytm-bg">Paytm</div>
+                <span>Paytm</span>
+              </label>
+            </div>
+
+            <div class="form-grid" style="margin-top: 16px;">
+              <label class="span-2">Enter UPI ID / VPA
+                <input name="upiId" id="upiIdInput" placeholder="username@okhdfcbank" autocomplete="off">
+              </label>
+            </div>
+            <div class="upi-suggestions">
+              <span class="upi-chip" data-vpa="@upi">@upi</span>
+              <span class="upi-chip" data-vpa="@okhdfcbank">@okhdfcbank</span>
+              <span class="upi-chip" data-vpa="@okaxis">@okaxis</span>
+              <span class="upi-chip" data-vpa="@paytm">@paytm</span>
+              <span class="upi-chip" data-vpa="@ybl">@ybl</span>
+            </div>
+          </div>
+
+          <!-- Tab 2: Authentic RuPay QR Frame -->
+          <div id="upiQrView" class="hidden">
+            <div class="rupay-qr-box">
+              <div class="qr-header">
+                <div class="qr-rupay-logo">
+                  <span class="rupay-orange">Ru</span><span class="rupay-blue">Pay</span>&nbsp;<span>UPI QR</span>
+                </div>
+                <span class="qr-timer-pill" id="qrTimer">05:00</span>
+              </div>
+              <div class="qr-code-canvas-wrap">
+                <div id="qrCodeContainer" class="qr-frame">
+                  <svg id="qrSvg" viewBox="0 0 200 200" width="180" height="180">
+                    <rect width="200" height="200" fill="#ffffff" rx="12"/>
+                    <rect x="20" y="20" width="45" height="45" fill="#000000" rx="6"/>
+                    <rect x="26" y="26" width="33" height="33" fill="#ffffff" rx="4"/>
+                    <rect x="32" y="32" width="21" height="21" fill="#000000" rx="2"/>
+                    <rect x="135" y="20" width="45" height="45" fill="#000000" rx="6"/>
+                    <rect x="141" y="26" width="33" height="33" fill="#ffffff" rx="4"/>
+                    <rect x="147" y="32" width="21" height="21" fill="#000000" rx="2"/>
+                    <rect x="20" y="135" width="45" height="45" fill="#000000" rx="6"/>
+                    <rect x="26" y="141" width="33" height="33" fill="#ffffff" rx="4"/>
+                    <rect x="32" y="147" width="21" height="21" fill="#000000" rx="2"/>
+                    <rect x="78" y="78" width="44" height="44" fill="#ffffff" rx="8" stroke="#0072bc" stroke-width="2"/>
+                    <text x="100" y="104" font-size="14" font-weight="900" text-anchor="middle" fill="#f37021">Ru<tspan fill="#0072bc">Pay</tspan></text>
+                    <g fill="#1a1a1a">
+                      <circle cx="80" cy="30" r="4"/><circle cx="95" cy="30" r="4"/><circle cx="110" cy="30" r="4"/>
+                      <circle cx="80" cy="45" r="4"/><circle cx="95" cy="45" r="4"/><circle cx="110" cy="45" r="4"/>
+                      <circle cx="80" cy="60" r="4"/><circle cx="95" cy="60" r="4"/><circle cx="110" cy="60" r="4"/>
+                      <circle cx="30" cy="80" r="4"/><circle cx="45" cy="80" r="4"/><circle cx="60" cy="80" r="4"/>
+                      <circle cx="140" cy="80" r="4"/><circle cx="155" cy="80" r="4"/><circle cx="170" cy="80" r="4"/>
+                      <circle cx="30" cy="95" r="4"/><circle cx="45" cy="95" r="4"/><circle cx="60" cy="95" r="4"/>
+                      <circle cx="140" cy="95" r="4"/><circle cx="155" cy="95" r="4"/><circle cx="170" cy="95" r="4"/>
+                      <circle cx="30" cy="110" r="4"/><circle cx="45" cy="110" r="4"/><circle cx="60" cy="110" r="4"/>
+                      <circle cx="140" cy="110" r="4"/><circle cx="155" cy="110" r="4"/><circle cx="170" cy="110" r="4"/>
+                      <circle cx="80" cy="140" r="4"/><circle cx="95" cy="140" r="4"/><circle cx="110" cy="140" r="4"/>
+                      <circle cx="140" cy="140" r="4"/><circle cx="155" cy="140" r="4"/><circle cx="170" cy="140" r="4"/>
+                      <circle cx="80" cy="155" r="4"/><circle cx="95" cy="155" r="4"/><circle cx="110" cy="155" r="4"/>
+                      <circle cx="140" cy="155" r="4"/><circle cx="155" cy="155" r="4"/><circle cx="170" cy="155" r="4"/>
+                      <circle cx="80" cy="170" r="4"/><circle cx="95" cy="170" r="4"/><circle cx="110" cy="170" r="4"/>
+                      <circle cx="140" cy="170" r="4"/><circle cx="155" cy="170" r="4"/><circle cx="170" cy="170" r="4"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="qr-info">
+                  <strong class="qr-amount" id="qrDisplayTotal">₹0</strong>
+                  <p>Scan with any <strong>RuPay UPI App</strong> to approve instantly.</p>
+                  <div class="qr-verify-pill">✓ NPCI &amp; RuPay Verified Merchant</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RuPay Card Section -->
+        <div id="cardFields" class="rupay-payment-container hidden">
+          <div class="rupay-visual-card">
+            <div class="rupay-card-top">
+              <div class="emv-chip"></div>
+              <div class="contactless-icon"><span>)</span><span>)</span><span>)</span></div>
+              <div class="rupay-card-brand">
+                <span class="rupay-text-orange">Ru</span><span class="rupay-text-blue">Pay</span>
+                <span class="rupay-debit-label">GLOBAL DEBIT</span>
+              </div>
+            </div>
+            <div class="rupay-card-number" id="previewCardNumber">•••• •••• •••• ••••</div>
+            <div class="rupay-card-bottom">
+              <div class="card-holder-info">
+                <small>CARDHOLDER</small>
+                <strong id="previewCardHolder">ARJUN MENON</strong>
+              </div>
+              <div class="card-expiry-info">
+                <small>VALID THRU</small>
+                <strong id="previewCardExpiry">MM/YY</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label class="span-2">Card Number
+              <input name="cardNumber" id="cardNumberInput" placeholder="5085 0000 0000 0000" maxlength="19" autocomplete="cc-number">
+            </label>
+            <label>Expiry Date
+              <input name="expiry" id="cardExpiryInput" placeholder="MM/YY" maxlength="5" autocomplete="cc-exp">
+            </label>
+            <label>CVV / Security Code
+              <input name="cvv" id="cardCvvInput" placeholder="•••" maxlength="4" autocomplete="cc-csc">
+            </label>
+          </div>
+        </div>
+
+        <div class="error" id="paymentError"></div>
+
+        <button class="btn primary full rupay-pay-btn" type="submit" id="payButton">
+          <span>Pay ₹0 via RuPay Secure</span>
+        </button>
+        <div class="security-guarantee">
+          <span>🛡️ 256-bit Encrypted</span>
+          <span>✉️ Real Email Confirmation</span>
+          <span>🇮🇳 Powered by RuPay &amp; UPI</span>
+        </div>
+      </form>
+    </div>
+
+    <!-- Right Column: Sticky BookMyShow Style Order Summary -->
+    <aside class="bms-summary-col">
+      <div class="bms-summary-card">
+        <div class="summary-movie-head">
+          <img id="summaryMoviePoster" src="https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=300&q=80" alt="Movie Poster" class="summary-poster">
+          <div>
+            <h4 id="payShowTitle">Movie Title</h4>
+            <span id="payShowMeta" class="summary-meta-text">Screen 1 · IMAX 3D</span>
+            <p id="payShowTime" class="summary-time-text">10:30 AM · Today</p>
+          </div>
+        </div>
+
+        <div class="summary-section">
+          <div class="summary-row">
+            <span>Selected Seats (<span id="paySeatCount">0</span>)</span>
+            <strong id="payTicketTotal">₹0</strong>
+          </div>
+          <div id="paySeatsPills" class="order-seats-pills"></div>
+        </div>
+
+        <div class="summary-section" id="summarySnacksSection">
+          <div class="summary-row">
+            <span>Food &amp; Beverages</span>
+            <strong id="paySnackTotalDisplay">₹0</strong>
+          </div>
+          <div id="paySnacksBreakdown" class="summary-breakdown-list">
+            <span class="no-snacks-text">No snacks added yet</span>
+          </div>
+        </div>
+
+        <div class="summary-total-box">
+          <span>Amount Payable</span>
+          <strong id="payGrandTotal">₹0</strong>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- Confirmation Section (With Poster, Scannable QR, Honest Email Status, 4 Actions) -->
+<section id="confirmation" class="confirmation section hidden">
+  <div class="confirmation-card" id="ticketConfirmationCard">
+    <div class="check">✓</div>
+    <span class="eyebrow">BOOKING CONFIRMED</span>
+    <h2>Your Movie Passes Are Ready!</h2>
+    <p id="confirmationText">Your seats are locked and payment is verified.</p>
+    
+    <!-- Honest Real Email Dispatch Status Badge -->
+    <div class="notification-dispatch-box" style="grid-template-columns: 1fr; margin: 18px 0;">
+      <div class="notify-badge success" id="emailStatusBadge">
+        <span class="notify-icon" id="emailStatusIcon">✉️</span>
+        <div class="notify-copy">
+          <strong id="emailStatusTitle">Digital Cinema Pass</strong>
+          <span id="emailStatusText">Checking email delivery status…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- On-Screen Ticket Pass with Movie Poster & Scannable QR -->
+    <div class="ticket-pass-container">
+      <div class="ticket-pass-header">
+        <img id="confirmMoviePoster" src="https://images.unsplash.com/photo-1635805737707-575885ab0820?auto=format&fit=crop&w=300&q=80" alt="Movie Poster" class="ticket-movie-poster">
+        <div class="ticket-movie-info">
+          <span class="ticket-cinema-tag">NEHRU CINEMA · DIGITAL PASS</span>
+          <h3 id="confirmMovieTitle">Movie Title</h3>
+          <p id="confirmScreenTime">Screen 1 (IMAX 3D) · 10:30 AM</p>
+          <div class="ticket-seats-highlight">
+            <span>SEATS:</span>
+            <strong id="confirmSeatsList">A1, A2</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-ledger-grid">
+        <div><span>Booking Reference</span><strong id="bookingCode">NC-2026-XXXX</strong></div>
+        <div><span>Customer</span><strong id="confirmCustomerName">Arjun Menon</strong></div>
+        <div><span>Amount Paid</span><strong id="confirmTotalAmount" style="color:#61e29a;">₹0</strong></div>
+        <div><span>Payment Ref</span><strong id="paymentRef">PAY-XXXX</strong></div>
+      </div>
+
+      <!-- Scannable Ticket QR Frame -->
+      <div class="ticket-qr-section">
+        <div class="ticket-qr-frame">
+          <img id="confirmQrImage" src="" alt="Ticket Admission QR Code" class="confirm-qr-img">
+        </div>
+        <small>Present this scannable QR pass at the cinema admission gate</small>
+      </div>
+    </div>
+    
+    <!-- 4 Clear Action Buttons -->
+    <div class="confirmation-actions">
+      <button class="btn primary" id="bookAnother">🎬 Book Another Movie</button>
+      <button class="btn secondary" id="printTicketBtn">🖨️ Download PDF / Print</button>
+      <button class="btn secondary" id="viewTicketBtn">👁️ View Ticket</button>
+      <button class="btn secondary" id="goToMyBookingsBtn">👤 My Bookings</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Authentication Modal (Sign In / Register / Admin) -->
+<div id="authModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <button class="modal-close" id="closeAuthModalBtn">✕</button>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin">Sign In</button>
+      <button type="button" class="auth-tab" id="tabRegister">Create Account</button>
+      <button type="button" class="auth-tab" id="tabAdminLogin">Admin Access</button>
+    </div>
+
+    <!-- Login Form -->
+    <form id="loginForm" class="auth-form">
+      <div class="auth-form-head">
+        <h3>Welcome Back</h3>
+        <p>Sign in to view your private bookings and fast checkout.</p>
+      </div>
+      <label>Email Address
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </label>
+      <div class="auth-error" id="loginError"></div>
+      <button class="btn primary full" type="submit">Sign In →</button>
+      <div class="auth-helper">
+        <span>Demo user: <code>user@example.com</code> / <code>User@12345</code></span>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="auth-form hidden">
+      <div class="auth-form-head">
+        <h3>Create Your Account</h3>
+        <p>Join Nehru Cinema for personal tickets and special offers.</p>
+      </div>
+      <label>Full Name
+        <input name="name" required autocomplete="name" placeholder="e.g. Arjun Menon">
+      </label>
+      <label>Email Address
+        <input type="email" name="email" required autocomplete="email" placeholder="arjun@example.com">
+      </label>
+      <label>Mobile Number
+        <input name="phone" required autocomplete="tel" placeholder="+91 98765 43210">
+      </label>
+      <label>Password (min 6 characters)
+        <input type="password" name="password" required minlength="6" autocomplete="new-password" placeholder="••••••••">
+      </label>
+      <div class="auth-error" id="registerError"></div>
+      <button class="btn primary full" type="submit">Create Account →</button>
+    </form>
+
+    <!-- Admin Form -->
+    <form id="adminForm" class="auth-form hidden">
+      <div class="auth-form-head">
+        <div class="badge-admin">OPERATIONS PORTAL</div>
+        <h3>Admin Portal Login</h3>
+        <p>Access master ledger, movie revenue stats, and system control.</p>
+      </div>
+      <label>Admin Email
+        <input type="email" name="email" value="admin@nehrucinema.com" required autocomplete="email">
+      </label>
+      <label>Admin Password
+        <input type="password" name="password" value="Admin@12345" required autocomplete="current-password">
+      </label>
+      <div class="auth-error" id="adminLoginError"></div>
+      <button class="btn rupay-pay-btn full" type="submit">⚡ Authenticate as Admin</button>
+    </form>
+  </div>
+</div>
+
+<!-- Toast Notification Container -->
+<div id="toastContainer" class="toast-container"></div>
+
+<footer>
+  <div class="footer-brand">
+    <img src="/assets/logo.jpg" alt="Nehru Cinema logo">
+    <div>
+      <strong>NEHRU CINEMA</strong>
+      <span>Bringing the world inside</span>
+    </div>
+  </div>
+  <div class="footer-note">
+    <span>🎟️ 2026 Digital booking</span>
+    <span>🍿 Fresh snacks inside</span>
+    <span>🔒 RuPay &amp; UPI verified</span>
+  </div>
+  <div class="footer-copy">© <span id="year"></span> Nehru Cinema · Kerala's Premier Big Screen Experience</div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>

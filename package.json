@@ -1,0 +1,17 @@
+{
+  "name": "nehru-cinema-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack Nehru Cinema seat booking system with temporary seat locks and payment confirmation flow.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "nodemailer": "^9.0.5",
+    "qrcode": "^1.5.4"
+  }
+}
